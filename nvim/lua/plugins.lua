@@ -19,7 +19,7 @@ require("lazy").setup({
             local configs = require("nvim-treesitter.configs")
 
             local ts_config = {
-                ensure_installed = { "c", "cpp", "rust", "python", "lua", "vim", "html", "css", "typescript", "svelte", "nu" },
+                ensure_installed = { "c", "cpp", "rust", "python", "lua", "vim", "html", "css", "typescript", "svelte", "nu", "tsx", "javascript" },
                 sync_install = false,
                 auto_install = false,
                 highlight = { enable = true },
@@ -52,6 +52,18 @@ require("lazy").setup({
         config = true
         -- use opts = {} for passing setup options
         -- this is equivalent to setup({}) function
+    },
+    {
+        "windwp/nvim-ts-autotag",
+        config = function()
+            require('nvim-ts-autotag').setup({
+                opts = {
+                    enable_close = true,          -- 自動閉合標籤
+                    enable_rename = true,         -- 自動同步重新命名成對的標籤
+                    enable_close_on_slash = false -- 輸入 </ 時是否自動閉合
+                }
+            })
+        end,
     },
 
     {
