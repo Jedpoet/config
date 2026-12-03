@@ -18,7 +18,7 @@
 #     config nu --doc | nu-highlight | less -R
 
 # --- Basic Settings ---
-$env.config.buffer_editor = "neovide"
+$env.config.buffer_editor = "nvim"
 $env.config.show_banner = false
 $env.config.edit_mode = "vi"
 # $env.config.table.mode = "psql"
@@ -133,18 +133,4 @@ def think [] {
     zellij --layout think
 }
 
-# --- Gemini CLI Helper ---
-# 用法: g 你的任務描述
-# 範例: g 列出所有 .toml 檔案
-def g [...prompt_parts: string] {
-    # 將所有傳入的參數組合成一個字串
-    let prompt = ($prompt_parts | str join " ")
-    if ($prompt | is-empty) {
-        print "錯誤：請提供要執行的任務。"
-        return
-    }
-
-    let full_prompt = ($"產生一個 Nushell 指令來完成以下任務：" | append $prompt | append "。只輸出指令本身，不要包含任何說明、解釋或程式碼區塊標記。") | str join " "
-    echo $full_prompt | gemini
-}
 # source $"($nu.home-path)/.cargo/env.nu"
